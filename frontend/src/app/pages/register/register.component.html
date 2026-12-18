@@ -1,0 +1,76 @@
+
+<div class="auth-container">
+  <div class="auth-card">
+
+    <div class="brand">
+      <h1>Coworkia</h1>
+      <p>Votre espace de travail, autrement.</p>
+    </div>
+
+    <h2>Créer votre compte</h2>
+    <p class="subtitle">Rejoignez notre espace de coworking.</p>
+
+    <form (ngSubmit)="register()">
+
+      <div class="form-group">
+        <label for="firstName">Prénom</label>
+        <input
+          id="firstName"
+          type="text"
+          name="firstName"
+          [(ngModel)]="firstName"
+          autocomplete="given-name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Nom</label>
+        <input
+          id="lastName"
+          type="text"
+          name="lastName"
+          [(ngModel)]="lastName"
+          autocomplete="family-name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          autocomplete="email"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          minlength="8"
+          autocomplete="new-password"
+          required>
+      </div>
+
+      <p class="error" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Création...' : 'Créer mon compte' }}
+      </button>
+
+    </form>
+
+    <p class="register-link">
+      Vous avez déjà un compte ?
+      <a routerLink="/login">Se connecter</a>
+    </p>
+
+  </div>
+</div>

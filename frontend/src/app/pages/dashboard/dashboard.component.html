@@ -1,0 +1,108 @@
+
+<div class="dashboard">
+
+  <div class="welcome">
+    <h1>Tableau de bord</h1>
+    <p>Bienvenue sur Coworkia, votre espace de coworking.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading" role="status">
+    Chargement du tableau de bord...
+  </div>
+
+  <div *ngIf="error" class="error" role="alert">
+    {{ error }}
+    <button type="button" (click)="loadDashboard()">
+      Réessayer
+    </button>
+  </div>
+
+  <ng-container *ngIf="!loading && !error">
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <p>Zones disponibles</p>
+        <strong>{{ totalZones }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <p>Postes de travail</p>
+        <strong>{{ totalWorkstations }}</strong>
+      </div>
+
+      <div class="stat-card" *ngIf="authenticated">
+        <p>Mes réservations en cours</p>
+        <strong>{{ currentReservations.length }}</strong>
+      </div>
+
+      <div class="stat-card" *ngIf="authenticated">
+        <p>Mes réservations à venir</p>
+        <strong>{{ upcomingReservations.length }}</strong>
+      </div>
+
+    </div>
+
+    <section class="section" *ngIf="authenticated">
+      <h2>Ma prochaine réservation</h2>
+
+      <div *ngIf="nextReservation as reservation"
+           class="reservation-info">
+
+        <p>
+          <strong>Début :</strong>
+          {{ reservation.startAt | date:'dd/MM/yyyy à HH:mm' }}
+        </p>
+
+        <p>
+          <strong>Fin :</strong>
+          {{ reservation.endAt | date:'dd/MM/yyyy à HH:mm' }}
+        </p>
+
+        <p>
+          <strong>Statut :</strong>
+          {{ reservation.status }}
+        </p>
+
+      </div>
+
+      <p *ngIf="!nextReservation" class="empty">
+        Tu n'as aucune réservation à venir.
+      </p>
+    </section>
+
+    <section class="section" *ngIf="authenticated">
+      <h2>Mon occupation actuelle</h2>
+
+      <p *ngIf="currentReservations.length === 0" class="empty">
+        Tu n'occupes actuellement aucun poste.
+      </p>
+
+      <div *ngFor="let reservation of currentReservations"
+           class="reservation-info">
+
+        <p>
+          <strong>Réservation n°{{ reservation.id }}</strong>
+        </p>
+
+        <p>
+          Début : {{ reservation.startAt | date:'dd/MM/yyyy à HH:mm' }}
+        </p>
+
+        <p>
+          Fin : {{ reservation.endAt | date:'dd/MM/yyyy à HH:mm' }}
+        </p>
+
+      </div>
+    </section>
+
+    <section class="section" *ngIf="!authenticated">
+      <h2>Réservez votre espace de travail</h2>
+      <p class="empty">
+        Connectez-vous pour consulter vos réservations et gérer votre occupation.
+      </p>
+    </section>
+
+  </ng-container>
+
+</div>
